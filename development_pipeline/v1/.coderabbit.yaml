@@ -1,0 +1,47 @@
+# CodeRabbit AI Code Review Configuration
+# Copy to: tex-pilot/.coderabbit.yaml
+#
+# CodeRabbit is installed via GitHub Marketplace, not GitHub Actions.
+# This file controls its behavior.
+# Free for open-source repos. $12/user/month for private repos (Lite tier).
+
+language: en-US
+
+reviews:
+  # Post a review on every PR automatically
+  auto_review:
+    enabled: true
+    # Also review draft PRs to catch issues early
+    drafts: true
+
+  # What to include in the review
+  profile: chill  # Options: chill, assertive, followup. "chill" reduces noise.
+
+  # Review scope
+  path_filters:
+    # Skip generated/config files
+    - "!**/*.lock"
+    - "!**/package-lock.json"
+    - "!**/.next/**"
+    - "!**/node_modules/**"
+    - "!**/test-results/**"
+    - "!**/playwright-report/**"
+
+  # Focus areas
+  tools:
+    # Static analysis tools CodeRabbit runs alongside LLM review
+    eslint:
+      enabled: true
+    biome:
+      enabled: false
+
+chat:
+  # Allow interactive chat in PR comments (@coderabbitai explain, etc.)
+  auto_reply: true
+
+knowledge_base:
+  # Learn from merged PRs to improve future reviews
+  learnings:
+    scope: auto  # "auto" learns from approved/merged PRs
+
+early_access: true

@@ -1,0 +1,46 @@
+# GitHub Actions AI Code Review Workflow for tex-pilot
+# Copy to: tex-pilot/.github/workflows/ai-review.yml
+#
+# Uses OpenAI Codex to review every PR automatically.
+# Requires OPENAI_API_KEY secret set in repo settings.
+#
+# CodeRabbit runs separately as an installed GitHub App (no workflow needed).
+
+name: AI Code Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  codex-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run Codex Review
+        uses: openai/codex-action@v1
+        with:
+          model: gpt-5.2-codex
+          prompt: |
+            Review this pull request for a Next.js TypeScript LaTeX editor application.
+            Focus on:
+            1. TypeScript type safety issues
+            2. Security vulnerabilities (path traversal, injection, XSS)
+            3. React hook dependency issues
+            4. Next.js App Router best practices
+            5. Performance concerns (unnecessary re-renders, missing memoization)
+            6. Error handling gaps
+
+            Be concise. Only flag real issues, not style preferences.
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
